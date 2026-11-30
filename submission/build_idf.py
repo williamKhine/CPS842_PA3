@@ -31,7 +31,9 @@ class Idf:
 
             self.idf = {}
             ### Begin your code
-
+            for term_id, (_, df, _) in postings_dict.items():
+                self.idf[terms[term_id]] = math.log10((self.total_doc_num + 1) / (df + 1))
+            self.unseen = math.log10(self.total_doc_num + 1)
             ### End your code
         except FileNotFoundError:
             raise FileNotFoundError("Missing PA3 dictionary files. Run the data-setup cell first.")
@@ -44,5 +46,5 @@ class Idf:
             idf of the term
         """
         ### Begin your code
-
+        return self.idf.get(term, self.unseen)
         ### End your code
