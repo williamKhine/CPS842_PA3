@@ -2,7 +2,7 @@ from submission.ascore import AScorer
 class BaselineScorer(AScorer):
     def __init__(self, idf):
         super().__init__(idf)
-    
+
     def get_sim_score(self, q, d):
         q_vec = self.get_query_vector(q)
         d_vec = self.get_doc_vector(q, d)
